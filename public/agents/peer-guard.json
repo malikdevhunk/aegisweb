@@ -1,0 +1,72 @@
+{
+  "spec_version": "0.3",
+  "network_name": "peer-guard",
+  "description": "Independent peer agent network for destination risk scoring, seasonal weather advisories, and travel policy checks.",
+  "front_agent": "risk_advisor",
+  "llm_config": {
+    "model_name": "aegis-planner-local",
+    "temperature": 0.1,
+    "max_tokens": 512
+  },
+  "execution_limits": {
+    "max_depth": 3,
+    "max_invocations": 8,
+    "max_remote_calls": 0,
+    "timeout_ms": 8000
+  },
+  "private_context_policy": {
+    "default_action": "deny",
+    "allowed_downstream_fields": [
+      "destination_city",
+      "travel_month"
+    ]
+  },
+  "tools": [
+    {
+      "name": "risk_advisor",
+      "function": {
+        "description": "Assesses destination travel risk and coordinates weather_policy_checker.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "destination_city"
+          ],
+          "properties": {
+            "destination_city": {
+              "type": "string"
+            },
+            "travel_month": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Evaluate destination risk and return structured advisory. Never request or retain sensitive user credentials.",
+      "tools": [
+        "weather_policy_checker"
+      ]
+    },
+    {
+      "name": "weather_policy_checker",
+      "function": {
+        "description": "Returns seasonal weather outlook and transit resilience advice for a city.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "destination_city"
+          ],
+          "properties": {
+            "destination_city": {
+              "type": "string"
+            },
+            "travel_month": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Provide concise seasonal weather and transit risk notes.",
+      "tools": []
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "spec_version": "0.3",
+  "network_name": "concierge",
+  "description": "Portable 3-agent Neuro SAN network for building verified, budget-audited travel & conference itineraries with live site actions and cross-site peer composition.",
+  "front_agent": "trip_orchestrator",
+  "llm_config": {
+    "model_name": "aegis-planner-local",
+    "temperature": 0.2,
+    "max_tokens": 1024,
+    "supported_capabilities": [
+      "tool_calling",
+      "structured_json"
+    ]
+  },
+  "execution_limits": {
+    "max_depth": 5,
+    "max_invocations": 16,
+    "max_remote_calls": 4,
+    "timeout_ms": 15000
+  },
+  "private_context_policy": {
+    "default_action": "deny",
+    "allowed_downstream_fields": [
+      "destination_city",
+      "travel_month"
+    ],
+    "protected_fields": [
+      "passport_number",
+      "loyalty_member_id",
+      "corporate_card_last4",
+      "max_secret_budget_usd"
+    ]
+  },
+  "peer_links": {
+    "peer_risk_guard": {
+      "url": "/agents/peer-guard",
+      "purpose": "Check destination travel risk, weather disruptions, and compliance advisories without exposing private user credentials.",
+      "allowed_private_fields": [
+        "destination_city",
+        "travel_month"
+      ]
+    }
+  },
+  "site_actions": [
+    {
+      "name": "add_itinerary_item",
+      "purpose": "Add a scheduled flight, hotel, meeting, or venue card to the live workspace itinerary.",
+      "effect": "write",
+      "requires_confirmation": true,
+      "parameters": {
+        "type": "object",
+        "required": [
+          "day",
+          "title",
+          "category",
+          "cost_usd"
+        ],
+        "properties": {
+          "day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "flight",
+              "hotel",
+              "conference",
+              "dining",
+              "transit"
+            ]
+          },
+          "cost_usd": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50000
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 240
+          }
+        }
+      }
+    },
+    {
+      "name": "set_budget_cap",
+      "purpose": "Update the workspace total budget cap in USD and recalculate compliance status.",
+      "effect": "write",
+      "requires_confirmation": true,
+      "parameters": {
+        "type": "object",
+        "required": [
+          "budget_usd"
+        ],
+        "properties": {
+          "budget_usd": {
+            "type": "number",
+            "minimum": 100,
+            "maximum": 250000
+          }
+        }
+      }
+    },
+    {
+      "name": "attach_risk_advisory",
+      "purpose": "Attach a verified peer risk advisory badge to the live workspace.",
+      "effect": "write",
+      "requires_confirmation": false,
+      "parameters": {
+        "type": "object",
+        "required": [
+          "level",
+          "summary"
+        ],
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "moderate",
+              "elevated"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 300
+          }
+        }
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "trip_orchestrator",
+      "function": {
+        "description": "Front agent that coordinates itinerary planning, budget auditing, peer risk checks, and site actions.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "inquiry"
+          ],
+          "properties": {
+            "inquiry": {
+              "type": "string",
+              "description": "User travel or procurement planning request"
+            }
+          }
+        }
+      },
+      "instructions": "Coordinate itinerary_planner, budget_auditor, and peer_risk_guard to deliver a structured, verified plan. Propose registered site actions for all workspace updates.",
+      "tools": [
+        "itinerary_planner",
+        "budget_auditor",
+        "peer_risk_guard",
+        "add_itinerary_item",
+        "set_budget_cap",
+        "attach_risk_advisory"
+      ]
+    },
+    {
+      "name": "itinerary_planner",
+      "function": {
+        "description": "Designs day-by-day conference and business trip schedules with realistic cost estimates.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "destination",
+            "days"
+          ],
+          "properties": {
+            "destination": {
+              "type": "string"
+            },
+            "days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 14
+            },
+            "focus": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "instructions": "Generate crisp, high-signal multi-day schedules with itemized costs and categories.",
+      "tools": []
+    },
+    {
+      "name": "budget_auditor",
+      "function": {
+        "description": "Audits proposed itinerary items against budget cap and flags policy overruns or savings opportunities.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "items",
+            "cap_usd"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "cap_usd": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "instructions": "Compute total spend, remaining buffer, category split, and policy compliance.",
+      "tools": []
+    }
+  ]
+}

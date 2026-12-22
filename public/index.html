@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisWeb — Zero-Trust Open Agentic Web Runtime &amp; Conformance Studio</title>
+  <meta name="description" content="Open Agentic Web MVP Profile 0.3 browser runtime, live multi-agent workspace with registered site actions, zero-trust peer composition, BYOK router, and 7-check conformance lab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.4 12 22.8C16.6 21.4 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="12" cy="11.5" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">AegisWeb</div>
+          <div class="brand-sub">Open Agentic Web Runtime · MVP Profile 0.3</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Studio Sections">
+        <button class="tab active" data-tab="workspace" role="tab" aria-selected="true">Live Agentic Workspace</button>
+        <button class="tab" data-tab="interop" role="tab" aria-selected="false">OAW 0.3 Interop Lab <span class="pill-mini" id="interop-badge">7 Checks</span></button>
+        <button class="tab" data-tab="artifacts" role="tab" aria-selected="false">Artifacts &amp; BYOK</button>
+      </nav>
+
+      <div class="status-cluster">
+        <span class="status-dot"></span>
+        <span class="status-label" id="router-pill">Router: Local Deterministic</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: LIVE AGENTIC WORKSPACE -->
+    <section id="tab-workspace" class="tab-panel active">
+      <div class="hero-strip">
+        <div>
+          <div class="eyebrow">BROWSER-NATIVE MULTI-AGENT EXECUTION · ZERO SERVER RUNTIME</div>
+          <h1>Multi-agent planning with zero-trust peer composition &amp; user-owned site actions.</h1>
+          <p class="lead">
+            Every agent network runs directly in your browser from portable <code>Neuro SAN JSON</code>.
+            External peers require explicit origin consent, private <code>sly_data</code> is deny-by-default,
+            and every workspace mutation is JSON-Schema validated with a cryptographic SHA-256 receipt.
+          </p>
+        </div>
+        <div class="metric-strip">
+          <div class="metric-card">
+            <div class="metric-label">Published Networks</div>
+            <div class="metric-val">2</div>
+            <div class="metric-sub">concierge · peer-guard</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Last Run Latency</div>
+            <div class="metric-val" id="metric-latency">—</div>
+            <div class="metric-sub">browser execution</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Committed Receipts</div>
+            <div class="metric-val" id="metric-receipts">0</div>
+            <div class="metric-sub">SHA-256 verified</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-card">
+        <div class="composer-row">
+          <input id="prompt-input" type="text" class="prompt-input"
+            value="Plan a 3-day Tokyo AI summit trip under $2,400 with peer risk verification"
+            placeholder="Describe a multi-day business trip or conference plan..." />
+          <button id="run-btn" class="btn-primary">Run Agent Network</button>
+        </div>
+        <div class="composer-footer">
+          <div class="chips">
+            <span class="chips-label">Try:</span>
+            <button class="chip" data-prompt="Plan a 3-day Tokyo AI summit trip under $2,400 with peer risk verification">Tokyo · 3d · $2,400</button>
+            <button class="chip" data-prompt="Plan a 4-day London client roadshow under $2,900">London · 4d · $2,900</button>
+            <button class="chip" data-prompt="Plan a 2-day Dubai fintech sprint under $1,800">Dubai · 2d · $1,800</button>
+            <button class="chip" data-prompt="Plan a 3-day San Francisco launch week under $3,200">San Francisco · 3d · $3,200</button>
+          </div>
+          <div class="toggles">
+            <label class="toggle">
+              <input type="checkbox" id="toggle-confirm" checked />
+              <span>Require Write Confirmation</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-consent" checked />
+              <span>Prompt Peer Origin Consent</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- LEFT: LIVE SITE ACTION BOARD -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Live Workspace <span class="badge-blue">Registered Site Actions</span></h2>
+              <p class="panel-sub">Mutated directly by <code>trip_orchestrator</code> via JSON-Schema validated local actions.</p>
+            </div>
+            <div class="panel-actions">
+              <button id="export-plan-btn" class="btn-ghost">Export JSON</button>
+              <button id="clear-plan-btn" class="btn-ghost">Reset</button>
+            </div>
+          </div>
+
+          <div class="budget-bar-card">
+            <div class="budget-top">
+              <div>
+                <span class="k-label">Budget Cap</span>
+                <strong id="budget-cap-val">$2,400</strong>
+              </div>
+              <div>
+                <span class="k-label">Total Planned</span>
+                <strong id="budget-used-val">$0</strong>
+              </div>
+              <div>
+                <span class="k-label">Status</span>
+                <span id="budget-status-pill" class="badge-neutral">Awaiting Plan</span>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div id="budget-progress" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="risk-advisory-box" class="advisory-box hidden">
+            <div class="advisory-head">
+              <span class="advisory-badge" id="advisory-level">LOW RISK</span>
+              <span class="mono-small" id="advisory-origin">peer-guard</span>
+            </div>
+            <p id="advisory-text"></p>
+            <div class="firewall-tags" id="advisory-firewall"></div>
+          </div>
+
+          <div id="itinerary-list" class="itinerary-list">
+            <div class="empty-state">
+              Click <strong>Run Agent Network</strong> above to invoke <code>trip_orchestrator</code>,
+              delegate to <code>itinerary_planner</code> &amp; <code>budget_auditor</code>,
+              compose the <code>peer-guard</code> network, and commit schema-verified cards here.
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: AGENT CALL GRAPH & OBSERVABLE EXECUTION TRACE -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Observable Execution Trace <span class="badge-emerald">Zero-Trust Audit</span></h2>
+              <p class="panel-sub">Real-time agent delegation, peer consent, <code>sly_data</code> firewall &amp; SHA-256 receipts.</p>
+            </div>
+          </div>
+
+          <div class="graph-diagram" id="agent-graph">
+            <div class="g-node" data-node="trip_orchestrator">
+              <div class="g-role">Front Agent</div>
+              <div class="g-name">trip_orchestrator</div>
+            </div>
+            <div class="g-arrow">→</div>
+            <div class="g-col">
+              <div class="g-node" data-node="itinerary_planner">
+                <div class="g-role">Internal Agent</div>
+                <div class="g-name">itinerary_planner</div>
+              </div>
+              <div class="g-node" data-node="budget_auditor">
+                <div class="g-role">Internal Agent</div>
+                <div class="g-name">budget_auditor</div>
+              </div>
+              <div class="g-node g-peer" data-node="peer_guard">
+                <div class="g-role">Peer Network (Consent)</div>
+                <div class="g-name">peer-guard/risk_advisor</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="llm-summary-box" class="summary-box hidden"></div>
+
+          <div id="trace-list" class="trace-list">
+            <div class="empty-state-sm">Execution trace will appear here once an agent run starts.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OAW 0.3 INTEROP & CONFORMANCE LAB -->
+    <section id="tab-interop" class="tab-panel">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Section 6 — Official MVP Interoperability Suite (7/7 Checks)</h2>
+            <p class="panel-sub">Executes every normative check from Cognizant AI Lab's <code>worldwide_agentic_web_mvp_spec.md</code> live in your browser.</p>
+          </div>
+          <div class="panel-actions">
+            <button id="run-interop-btn" class="btn-primary">Run All 7 MVP Checks</button>
+            <button id="download-report-btn" class="btn-ghost" disabled>Download JSON Report</button>
+          </div>
+        </div>
+        <div id="interop-summary" class="interop-summary hidden"></div>
+        <div id="interop-results" class="interop-grid">
+          <div class="empty-state">Click <strong>Run All 7 MVP Checks</strong> to run live browser conformance verification with measured latency.</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 20px;">
+        <div class="panel-head">
+          <div>
+            <h2>Community Tool — External OAW 0.3 Site Conformance Validator</h2>
+            <p class="panel-sub">Paste any Open Agentic Web site URL or <code>agent-manifest.json</code> to verify CORS, manifest structure, and Neuro SAN graph validity.</p>
+          </div>
+        </div>
+        <div class="composer-row">
+          <input id="external-url-input" type="url" class="prompt-input" placeholder="https://aegisweb.pages.dev/agents/agent-manifest.json" />
+          <button id="inspect-url-btn" class="btn-primary">Validate External Site</button>
+        </div>
+        <div id="external-results" style="margin-top: 14px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ARTIFACTS, BYOK & PRIVATE CONTEXT -->
+    <section id="tab-artifacts" class="tab-panel">
+      <div class="workspace-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Pluggable Inference Router (BYOK)</h2>
+              <p class="panel-sub">Tenet 3: Switch between zero-key local deterministic execution and your own LLM provider key. Keys stay in browser memory and are NEVER sent to peer origins.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span>Inference Mode</span>
+              <select id="byok-mode">
+                <option value="local-deterministic">Local Deterministic Engine (Zero API Key)</option>
+                <option value="byok">Bring Your Own Key (BYOK Browser Fetch)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Provider</span>
+              <select id="byok-provider">
+                <option value="local">Local Built-in</option>
+                <option value="openai">OpenAI (api.openai.com)</option>
+                <option value="openrouter">OpenRouter (openrouter.ai)</option>
+                <option value="groq">Groq (api.groq.com)</option>
+                <option value="ollama">Local Ollama (localhost:11434)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Model Name</span>
+              <input id="byok-model" type="text" value="aegis-planner-local" placeholder="gpt-4o-mini / llama-3.3-70b-versatile" />
+            </label>
+            <label class="field">
+              <span>API Key (Memory-only, never persisted or sent to peers)</span>
+              <input id="byok-key" type="password" placeholder="sk-... (optional for local/Ollama)" />
+            </label>
+          </div>
+          <div style="margin-top: 12px; display:flex; align-items:center; gap:12px;">
+            <button id="save-byok-btn" class="btn-primary">Apply Router Config</button>
+            <span id="byok-saved-msg" class="mono-small"></span>
+          </div>
+
+          <hr class="divider" />
+
+          <h3 style="margin:0 0 6px; font-size:15px;">Private Context (<code>sly_data</code>) Deny-by-Default Firewall</h3>
+          <p class="panel-sub" style="margin-bottom:10px;">These simulated private user fields live in your local browser context. Watch the Execution Trace prove they are stripped before calling <code>peer-guard</code>.</p>
+          <div class="sly-box mono-small">
+            <div><span class="tag-allow">ALLOWED → PEER</span> <code>destination_city</code>, <code>travel_month</code></div>
+            <div style="margin-top:6px;"><span class="tag-block">BLOCKED (DENY-BY-DEFAULT)</span> <code>passport_number: "IN-9842-AEGIS"</code>, <code>corporate_card_last4: "4242"</code>, <code>max_secret_budget_usd: 9500</code></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Published OAW 0.3 Public Artifacts (CORS Enabled)</h2>
+              <p class="panel-sub">Any external agentic website can fetch these directly over HTTPS.</p>
+            </div>
+          </div>
+          <div class="artifact-links">
+            <button class="artifact-btn active" data-artifact="/agents/agent-manifest.json">agent-manifest.json</button>
+            <button class="artifact-btn" data-artifact="/agents/concierge.json">concierge.json</button>
+            <button class="artifact-btn" data-artifact="/agents/peer-guard.json">peer-guard.json</button>
+            <button class="artifact-btn" data-artifact="/runtime/oaw-runtime.js">oaw-runtime.js</button>
+          </div>
+          <div class="artifact-url-bar">
+            <a id="artifact-direct-link" href="/agents/agent-manifest.json" target="_blank" rel="noopener">/agents/agent-manifest.json ↗</a>
+          </div>
+          <pre id="artifact-viewer" class="code-viewer">Loading artifact...</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>AegisWeb</strong> · Open Agentic Web MVP Profile 0.3 Reference Runtime &amp; Conformance Studio · MIT Open Source
+      </div>
+      <div>
+        Designed, developed &amp; built by <a href="https://saddammalik.com" target="_blank" rel="noopener">Saddam Malik</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: USER-OWNED WRITE CONFIRMATION / ORIGIN CONSENT -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-eyebrow" id="modal-eyebrow">USER-OWNED WRITE CONFIRMATION</div>
+      <h3 id="modal-title">Approve Site Action?</h3>
+      <p id="modal-desc" class="modal-desc"></p>
+      <pre id="modal-payload" class="code-viewer small"></pre>
+      <div class="modal-actions">
+        <button id="modal-deny" class="btn-danger">Deny (Fail Closed)</button>
+        <button id="modal-approve" class="btn-primary">Approve &amp; Commit</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

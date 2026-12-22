@@ -1,0 +1,53 @@
+{
+  "spec_version": "0.3",
+  "profile": "worldwide-agentic-web-mvp-0.3",
+  "site_name": "AegisWeb",
+  "site_description": "Zero-Trust Open Agentic Web Browser Runtime, Multi-Site Travel & Procurement Concierge, and OAW 0.3 Conformance Lab",
+  "publisher": {
+    "name": "Saddam Malik",
+    "url": "https://saddammalik.com",
+    "license": "MIT"
+  },
+  "runtime": {
+    "module_url": "/runtime/oaw-runtime.js",
+    "export_name": "OAWRuntime",
+    "browser_native": true,
+    "cors_enabled": true
+  },
+  "inference": {
+    "default_router": "local-deterministic-v1",
+    "default_model": "aegis-planner-local",
+    "byok_supported": true,
+    "supported_providers": [
+      "openai",
+      "openrouter",
+      "groq",
+      "ollama"
+    ],
+    "key_isolation": "router-only-never-peer"
+  },
+  "peer_policy": {
+    "allow_same_origin": true,
+    "require_user_consent_for_third_party": true,
+    "allowed_peer_origins": [
+      "https://aegisweb.pages.dev"
+    ],
+    "private_context_default": "deny"
+  },
+  "networks": {
+    "concierge": {
+      "name": "concierge",
+      "front_agent": "trip_orchestrator",
+      "definition_url": "/agents/concierge.json",
+      "format": "neuro-san-json",
+      "description": "Multi-agent travel & procurement concierge with budget auditing, itinerary planning, registered site actions, and zero-trust peer risk verification."
+    },
+    "peer-guard": {
+      "name": "peer-guard",
+      "front_agent": "risk_advisor",
+      "definition_url": "/agents/peer-guard.json",
+      "format": "neuro-san-json",
+      "description": "Independent peer agent network providing destination risk, weather advisory, and compliance checks."
+    }
+  }
+}
