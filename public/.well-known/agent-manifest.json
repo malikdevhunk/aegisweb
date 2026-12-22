@@ -30,7 +30,7 @@
     "allow_same_origin": true,
     "require_user_consent_for_third_party": true,
     "allowed_peer_origins": [
-      "https://aegisweb.pages.dev"
+      "https://aegisweb-ew8.pages.dev"
     ],
     "private_context_default": "deny"
   },

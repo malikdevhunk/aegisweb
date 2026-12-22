@@ -7,8 +7,8 @@ const PUBLIC_DIR = path.resolve("public");
 
 // Local file-backed fetch mock simulating HTTPS CORS server
 async function localFetch(url) {
-  const u = new URL(url, "https://aegisweb.pages.dev");
-  if (u.origin !== "https://aegisweb.pages.dev") {
+  const u = new URL(url, "https://aegisweb-ew8.pages.dev");
+  if (u.origin !== "https://aegisweb-ew8.pages.dev") {
     return { ok: false, status: 404, headers: new Map(), json: async () => ({}), text: async () => "" };
   }
   const filePath = path.join(PUBLIC_DIR, u.pathname.replace(/^\//, ""));
@@ -33,7 +33,7 @@ assert.equal(manifest.spec_version, "0.3");
 assert.equal(validateNetwork(concierge).valid, true, "concierge.json must be valid");
 assert.equal(validateNetwork(peerGuard).valid, true, "peer-guard.json must be valid");
 
-const rt = new OAWRuntime({ origin: "https://aegisweb.pages.dev", fetchImpl: localFetch });
+const rt = new OAWRuntime({ origin: "https://aegisweb-ew8.pages.dev", fetchImpl: localFetch });
 
 // 1. Run all 7 official Section 6 MVP Interop Checks
 const interop = await rt.runMvpInteropSuite({ conciergeNetwork: concierge, peerUrl: "/agents/peer-guard" });
@@ -67,6 +67,6 @@ assert.ok(wf.receipts.length >= 6);
 console.log(`Full Concierge Workflow: PASS (${committedItems.length} items, ${wf.receipts.length} SHA-256 receipts, ${wf.totalLatencyMs}ms)`);
 
 // 3. External Site Validator self-audit
-const audit = await rt.inspectExternalSite("https://aegisweb.pages.dev/agents/agent-manifest.json");
+const audit = await rt.inspectExternalSite("https://aegisweb-ew8.pages.dev/agents/agent-manifest.json");
 assert.equal(audit.score, 100, "Self-audit score must be 100%");
 console.log(`External Site Self-Audit: ${audit.score}% (${audit.passed}/${audit.total} checks, ${audit.latencyMs}ms)`);

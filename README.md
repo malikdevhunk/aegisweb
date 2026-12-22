@@ -1,13 +1,13 @@
 # AegisWeb — Zero-Trust Open Agentic Web Runtime & Conformance Studio
 
 > **Open Agentic Web Challenge Entry** · Conforming 100% to Cognizant AI Lab's **Worldwide Agentic Web MVP Profile 0.3**
-> Live Demo: **https://aegisweb.pages.dev** · MIT Open Source
+> Live Demo: **https://aegisweb-ew8.pages.dev** · MIT Open Source
 > Designed, developed & built by [Saddam Malik](https://saddammalik.com)
 
 ## Why AegisWeb?
 Most early "agentic websites" are either opaque server-side chatbots or unverified toy demos. **AegisWeb** delivers a complete, zero-trust browser-native Open Agentic Web experience **plus** a reusable open-source conformance harness for the entire OAW community:
 
-1. **Zero-Dependency Standard ES Module Runtime (`/runtime/oaw-runtime.js`)** — Any website can `import { OAWRuntime } from 'https://aegisweb.pages.dev/runtime/oaw-runtime.js'` to parse, validate, and execute portable Neuro SAN JSON multi-agent graphs directly in the browser.
+1. **Zero-Dependency Standard ES Module Runtime (`/runtime/oaw-runtime.js`)** — Any website can `import { OAWRuntime } from 'https://aegisweb-ew8.pages.dev/runtime/oaw-runtime.js'` to parse, validate, and execute portable Neuro SAN JSON multi-agent graphs directly in the browser.
 2. **Real Live Multi-Agent Workspace (Not a Passive Chatbot)** — `trip_orchestrator` coordinates `itinerary_planner`, `budget_auditor`, and an independent peer network (`peer-guard/risk_advisor`) to mutate the live webpage via **Registered Local Site Actions** (`set_budget_cap`, `attach_risk_advisory`, `add_itinerary_item`), with JSON Schema argument validation, **User-Owned Write Confirmation modals**, and cryptographic **SHA-256 Receipts**.
 3. **Zero-Trust Security & Privacy Boundaries (OAW 0.3 Section 5)**:
    - **Origin Consent Dialogs** before contacting any peer network.

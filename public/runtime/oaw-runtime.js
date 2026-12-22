@@ -317,7 +317,7 @@ export class PluggableInferenceRouter {
 
 export class OAWRuntime {
   constructor(options = {}) {
-    this.origin = options.origin || (typeof location !== "undefined" ? location.origin : "https://aegisweb.pages.dev");
+    this.origin = options.origin || (typeof location !== "undefined" ? location.origin : "https://aegisweb-ew8.pages.dev");
     this.fetchImpl = options.fetchImpl || (typeof fetch !== "undefined" ? fetch.bind(globalThis) : null);
     this.router = options.router || new PluggableInferenceRouter();
     this.limits = {
