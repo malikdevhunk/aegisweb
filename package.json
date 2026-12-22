@@ -1,0 +1,11 @@
+{
+  "name": "aegisweb-oaw",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Zero-Trust Open Agentic Web (OAW 0.3) Browser Runtime, Multi-Agent Concierge & 7-Check Conformance Lab",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/verify-runtime.mjs"
+  }
+}
